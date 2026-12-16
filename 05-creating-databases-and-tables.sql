@@ -22,3 +22,20 @@
     -- The table that contains the foreign key is called referencing table or child table.
     -- And the table to which the foreign key references is called referenced table or parent table.
     -- A table can have multiple foreign keys depending on its relationships with other tables.
+
+-- Constraints:
+    -- Constraints are the rules enforced on data columns on table
+    -- These are used to prevent invalid data from being entered into the database
+    -- This ensures the accuracy and reliability of the data in the database
+
+    -- Two main categories:
+    -- Column Constraints   : Constraints the data in a cloumn to adhere to certain conditions.
+    -- Table Constraints    : Applied to the entire table rather than to an individual column.
+
+    -- The most constraints used:
+    -- NOT NULL : Ensure that a column cannot have NULL value.
+    -- UNIQUE   : Ensure that all values in a column are different.
+    -- PRIMARY Key  : Uniquely identifies each row/record in a database table.
+    -- FOREIGN Key  : Constraints data based on columns in other tables.
+    -- CHECK Constraint : Ensures that all values in a column satisfy certain conditions.
+    -- EXCLUSION Constraint : Ensures that if any two rows are compared on the specified column or expression using the specified operator, not all of these comparisons will return TRUE.
