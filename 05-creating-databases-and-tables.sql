@@ -74,3 +74,30 @@
 	    job_id INTEGER REFERENCES job(job_id),
 	    hire_date TIMESTAMP
     );
+
+-- INSERT:
+    -- INSERT allows to add in rows to a table.
+    -- General Syntax:
+    INSERT INTO tables(column1, column2, ...)
+    VALUES (value1, value2, ...), (value1, value2, ...), ... ;
+
+    -- Syntax for inserting values from another table:
+    INSERT INTO tables(column1, column2, ...)
+    SELECT column1, column2, ...
+    FROM another_table
+    WHERE condition;
+
+    INSERT INTO account (user_name, password, email, created_on)
+    VALUES ('Jose', 'password', 'jose@gmail.com', CURRENT_TIMESTAMP);
+
+    INSERT INTO account (user_name, password, email, created_on)
+    VALUES ('Alice', 'password', 'alice@gmail.com', CURRENT_TIMESTAMP);
+
+    INSERT INTO job(job_name)
+    VALUES ('Software Engineer');
+
+    INSERT INTO job(job_name)
+    VALUES ('Web Developer'),('App Developer');
+
+    INSERT INTO account_job(user_id, job_id, hire_date)
+    VALUES (1,1,CURRENT_TIMESTAMP);
