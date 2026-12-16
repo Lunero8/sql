@@ -13,6 +13,8 @@
     -- Hstore key-value pair
     -- Special types such as network address and geometric data
 
+    -- SERIAL       : In PostgreSQL, a sequence is a special kind of database object that generates a sequence of integers. A sequence is often used as the primary key column in a table. If row is later removed, the column with the SERIAL data type will not adjust. For example- 1,2,3,5,6,7 : You know row 4 was removed at some point
+
     -- Limitation of data types: https://www.postgresql.org/docs/current/datatype.html
 
 -- Primary and Foreign Keys:
@@ -39,3 +41,36 @@
     -- FOREIGN Key  : Constraints data based on columns in other tables.
     -- CHECK Constraint : Ensures that all values in a column satisfy certain conditions.
     -- EXCLUSION Constraint : Ensures that if any two rows are compared on the specified column or expression using the specified operator, not all of these comparisons will return TRUE.
+
+-- CREATE:
+    -- Full General Syntax:
+    CREATE TABLE table_name (
+        column_name TYPE column_constraint,
+        column_name TYPE column_constraint,
+        table_constraint table_constraint
+    ) INHERITS existing_table_name;
+
+    CREATE TABLE player (
+        player_id SERIAL PRIMARY KEY,
+        age SMALLINT NOT NULL
+    );
+
+    CREATE TABLE account(
+        user_id SERIAL PRIMARY KEY,
+        user_name VARCHAR(50) UNIQUE NOT NULL,
+        password VARCHAR(50) NOT NULL,
+        email VARCHAR(250) UNIQUE NOT NULL,
+        created_on TIMESTAMP NOT NULL,
+        last_login TIMESTAMP
+    );
+
+    CREATE TABLE job(
+	    job_id SERIAL PRIMARY KEY,
+	    job_name VARCHAR(200) UNIQUE NOT NULL
+    );
+
+    CREATE TABLE account_job(
+	    user_id INTEGER REFERENCES account(user_id),
+	    job_id INTEGER REFERENCES job(job_id),
+	    hire_date TIMESTAMP
+    );
