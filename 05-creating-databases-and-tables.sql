@@ -209,3 +209,29 @@
     ALTER COLUMN new_name DROP NOT NULL;
 
     -- Documentation: https://www.postgresql.org/docs/current/sql-altertable.html
+
+-- DROP:
+    -- DROP allows for the complete removal of a column in a table                     
+
+    -- General Syntax:
+    ALTER TABLE table_name
+    DROP COLUMN column_name;
+
+    -- Remove all dependencies
+    ALTER TABLE table_naem
+    DROP COLUMN column_name CASCADE;
+
+    -- Check for existence to avoid error
+    ALTER TABLE table_name
+    DROP COLUMN IF EXISTS column_name;
+
+    -- Drop multiple column
+    ALTER TABLE table_name
+    DROP COLUMN column_one,
+    DROP COLUMN column_two;
+
+    ALTER TABLE new_info
+    DROP COLUMN new_name;
+    
+    ALTER TABLE new_info
+    DROP COLUMN IF EXISTS new_name;
