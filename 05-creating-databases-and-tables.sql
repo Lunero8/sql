@@ -137,3 +137,21 @@
     FROM account
     WHERE account_job.user_id = account.user_id
     RETURNING *;
+
+-- DELETE:
+    -- We can use the DELETE clause to remove rows from a table
+    -- Example:
+    DELETE FROM tables
+    WHERE row_id = 1;
+
+    -- We can delete rows based on their presence in other tables
+    DELETE FROM tableA
+    USING tableB
+    WHERE tableA.id = tableB.id;
+
+    -- Delete all rows from a table
+    DELETE FROM tables;
+
+    DELETE FROM job
+    WHERE job_name = 'App Developer'
+    RETURNING *;
