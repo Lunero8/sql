@@ -101,3 +101,39 @@
 
     INSERT INTO account_job(user_id, job_id, hire_date)
     VALUES (1,1,CURRENT_TIMESTAMP);
+
+-- UPDATE:
+    -- The UPDATE keyword allows for the changing of values of the columns in a table.
+
+    -- General Syntax:
+    UPDATE tables
+    SET column1 = value1, column2 = value2, ...
+    WHERE condition;
+
+    UPDATE account
+    SET last_login = CURRENT_TIMESTAMP
+    WHERE last_login IS NULL;
+
+    UPDATE account
+    SET last_login = CURRENT_TIMESTAMP;
+
+    -- SET based on another column
+    UPDATE account
+    SET last_login = created_on;
+
+    -- Using another table's values (UPDATE join)
+    UPDATE tableA
+    SET original_column = tableB.new_column
+    FROM tableB
+    WHERE tableA.id = tableB.id;
+
+    -- Return affected rows
+    UPDATE account
+    SET last_login = created_on
+    RETURNING account_id, last_login;
+
+    UPDATE account_job
+    SET hire_date = account.created_on
+    FROM account
+    WHERE account_job.user_id = account.user_id
+    RETURNING *;
