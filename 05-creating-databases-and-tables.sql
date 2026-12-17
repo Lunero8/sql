@@ -155,3 +155,57 @@
     DELETE FROM job
     WHERE job_name = 'App Developer'
     RETURNING *;
+
+-- ALTER:
+    -- ALTER clause allows for changes to an existing table structure, such as-
+    -- Adding, dropping, or renaming columns
+    -- Changing a column's data type
+    -- Set DEFAULT values for a column
+    -- Add CHECK constraints
+    -- Rename table
+
+    -- General Syntax:
+    ALTER TABLE table_name action;
+
+    -- Adding columns
+    ALTER TABLE table_name
+    ADD COLUMN new_column TYPE;
+
+    -- Removing columns
+    ALTER TABLE table_name
+    DROP COLUMN column_name;
+
+    -- ALTER Constraints
+    ALTER TABLE table_name
+    ALTER COLUMN column_name
+    SET DEFAULT value;
+
+    ALTER TABLE table_name
+    ALTER COLUMN column_name
+    DROP DEFAULT;
+
+    ALTER TABLE table_name
+    ALTER COLUMN column_name
+    SET NOT NULL;
+
+    ALTER TABLE table_name
+    ALTER COLUMN column_name
+    DROP NOT NULL;
+
+    ALTER TABLE table_name
+    ALTER COLUMN column_name
+    ADD CONSTRAINT constraint_name;
+
+    -- Rename table
+    ALTER TABLE information 
+    RENAME TO new_info;
+
+    -- Rename column
+    ALTER TABLE new_info
+    RENAME COLUMN person TO new_name;
+
+    -- Remove constraint (NOT NULL)
+    ALTER TABLE new_info
+    ALTER COLUMN new_name DROP NOT NULL;
+
+    -- Documentation: https://www.postgresql.org/docs/current/sql-altertable.html
